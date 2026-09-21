@@ -1,0 +1,68 @@
+-------Backend ENV------
+
+# Copy to `.env` for local dev and fill in. On Vercel these are Project env vars.
+# Each secret is read only by the module that needs it (see src/config).
+
+# ---- Backend ----
+NODE_ENV=development
+PORT=3001
+API_BASE_URL=http://localhost:3001
+# Comma-separated allow-list for CORS (production must NOT use *).
+APP_ORIGIN=http://localhost:3000,http://localhost:3001,http://localhost:3002,https://recommendation.esporta.site,https://analytics.esporta.site,https://core.esporta.site,https://admin.esporta.site
+
+# ---- Supabase (required) ----
+SUPABASE_URL=https://gaorqbmwvjlealpxvswt.supabase.co
+SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdhb3JxYm13dmpsZWFscHh2c3d0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYwMTYzMDEsImV4cCI6MjEwMTU5MjMwMX0.pY-EUBUcXWwqmSdC0R1Aedj020sYNBaCGq18Ap5GeBc
+# Server-side ONLY. Never ship to Flutter. Used only for actor-less privileged work.
+SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdhb3JxYm13dmpsZWFscHh2c3d0Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NjAxNjMwMSwiZXhwIjoyMTAxNTkyMzAxfQ.6nVmem_eF10Zc4CsKxphdy0U1uh9MKSPPYj6DbR2mZc
+
+# ---- Cloudflare R2 (images) ----
+# New backend uses R2_* names. The config layer also accepts the existing
+# edge-function names (CLOUDFLARE_R2_*) so ops can reuse current secrets.
+R2_ACCOUNT_ID=54530ed11484e6fb807bcc6998b8899d
+R2_ACCESS_KEY_ID=d8518d2cd87b6ecd486b1d45edb88ae0
+R2_SECRET_ACCESS_KEY=7a4bfb5d9efd91cd2588ed9fb0703035c26c3678065223c40921c4e9548daf2d
+R2_BUCKET=esporta
+R2_PUBLIC_BASE_URL=https://cloud.esporta.site.r2.dev
+# Optional explicit S3 endpoint (defaults to https://<account>.r2.cloudflarestorage.com)
+R2_ENDPOINT=https://54530ed11484e6fb807bcc6998b8899d.r2.cloudflarestorage.com
+
+# ---- Cloudflare Stream (videos / Shorts) ----
+CLOUDFLARE_ACCOUNT_ID=54530ed11484e6fb807bcc6998b8899d
+CLOUDFLARE_STREAM_API_TOKEN=cfat_vQPdXY57Gy8UtIFLzH7QOEx7VSYfbg5PM3hysVRv175b3422
+CLOUDFLARE_STREAM_WEBHOOK_SECRET=cf1cc052eb6e6224644d37ebfc3ac89e1-esporta-stream-af75f183ec10321-esports-25d7563b7b91dc05-cloudflare-esporta
+
+# ---- Firebase / FCM (push) ----
+FIREBASE_PROJECT_ID=esporta-esp
+FIREBASE_CLIENT_EMAIL=firebase-adminsdk-fbsvc@esporta-esp.iam.gserviceaccount.com
+# Paste with literal \n or real newlines; the config layer normalises \n.
+FIREBASE_PRIVATE_KEY=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDZfnxpLXHe98Pp\nup16i5OBPFviOZG41xqGFD4IhdtR54qDO+gMjuddoDhVuUIHuOMYBjBbdRs712AV\neoUr9yocEQBbiWv1RmR9f+KOitscTQm7m1eLZ7JgAyEAKOXsuLlIA6G2MNdAHj3v\nSzcbm4gx6c3xsItXxnwzUcf/RidqXUAmTnmw+GiFf55sDJhWNcXRlR1p/88jrh32\nb/3BIiozeVmS8XvfiK/9z+H7nEmBJBhwEUAgHgqrigBlOFkfNUS8ipFmB2oFMFsJ\nCLmXtVKhstVMB+fK0tpA32TyTk7RPIMOUUpxMsVFAkdfNu4h5dXGa9D6dhWXKpv6\n+UGZ0HRfAgMBAAECggEAEeHBgD/hX/spmB+k3F/6CAMHhor3YH9zA1LjvMpAoedl\ne7lWFvFvs8KjqLMOhKY4KamZZtOZVYS1aV6rvbvyS63Y95QalIDhBaTl/C4N3ZhQ\nTgsm5soz7L5YUFqMeOrBKEFM/B1GfVOSaDvCmdovF8EVrFYfE5LsQEEflLnwYK3u\nOxjXLCiDolee0Fj3Do9FFK4hnNUyV3hJaVTsAqNQTVBcXha+5JubRgCoJS4ntvJb\nSXio2IJXB0Nst0S8y+MqOLe6Lh1I97wuSI8qwo85aIU+9nQyyc18pPfQ55xyMWii\nyQSvCzS1FmGTi3+dHNwB4j5ONlqRVB4bFFR8NWLmZQKBgQD1nQI5HuxTMuH662cT\nhWS6JrbX3BLzrddcjnuAZ1ySWWZE3s1emhJcq2oFZ7LPMd22U7U0PDCNkJSnO6Jt\n5g8zH60GuULWNLveaN4m79ISAJYtkLAdpB3oLar4AiEAwzy4GsCVhJq+bKNofOlJ\nHGrWAOA+g9xulgqw26NIN3t2GwKBgQDisQ+FbWOLopK2oIDUw9I8dUy9BCAyuplp\nOKNNTixmHxg2ftQ+3QUuM5wY4EtdE5MmG8+cHAdReyx/0TMYH8QJGFBf0sSwAYay\nV/x2kjlGtppgvLLl8w87Zl5oL5T1QVedrlWsFAjV62oZ0Sil1JKGMLXF3d1plqXJ\n2p0iIV2vDQKBgQCb3QBNKV+FSLP5XKtzyuHp86lygHkSZE5XsR+Uk4M+aDcrG0yu\nbQ2b+zdzqKPjMlzlWGeUd2HEZGzBV2mzXhxlMAPIUYalkp9p+5iGkwf3XqHu1nO8\ny6oi7eAiNI+nAT6mAmwWNilREHX+V85fFAaEOdgUM++Nye+M3kTXDkZt4wKBgQCC\nWTWHj2LSA+VAxgHOVdspkHlTpm+tO8bCziJ4bR7yiaaujzcT/prf+iUj2LT9DChs\nnUk/ho5et+jahjxO/tUGNcjhkJwwaHA/VICC3Ym5s34JafekaaK0kSRv3AxXCf+L\nV5dDnzGFcBxORAqPcC/goVmkMPMDp/AkpWP9IBpycQKBgHHcsa75beFkHIS4rPcR\n0Xw7QTfhd7kOnLQ3gwM1sMOsDN7s70OHLt0ECOa+SaFjhqBfSpLXyFqlVLoH3TvU\nOhF7Va7vvnjnHup0+OMpUc9dnT7x3M3ezDEjn3VmymEfhcts8ukQ191ZSd1INxzN\ns7nXueaSfzK3a7RHDg121TkR\n-----END PRIVATE KEY-----\n
+
+# ---- Gmail SMTP (security email) ----
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=465
+SMTP_USERNAME=esp.esporta@gmail.com
+# Gmail App Password, NOT the account password.
+SMTP_PASSWORD=kcizwviumgqpmodc
+SMTP_FROM_EMAIL=esp.esporta@gmail.com
+
+# ---- Security / internal ----
+# Shared secret the DB uses to call internal backend webhooks (push/email nudge).
+INTERNAL_WEBHOOK_SECRET=cf1cc052eb6e6224644d37ebfc3ac89e1af75f1-freefire-83ec1032125d7563-esportaaaa-b7b91dc05hsijsnj-rahi
+# Optional at-rest encryption key for any sensitive backend-held value.
+ENCRYPTION_KEY=cf1cc052eb6e6224644d37ebfc3ac89e1af75f183ec-rahi-1032125d7-esporta-563b7b91dc05-encryption-key
+
+
+
+
+
+--------analytics and core admin ENV--------
+NEXT_PUBLIC_API_URL=https://private.esporta.site/api/v1
+
+
+
+
+
+-------recommendation-admin ENV--------
+NEXT_PUBLIC_API_BASE_URL=/api/v1
+ESPORTA_BACKEND_URL=https://private.esporta.site
