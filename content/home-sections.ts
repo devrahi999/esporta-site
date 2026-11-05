@@ -99,6 +99,7 @@ export const difference = {
 
 export const finalCta = {
   headingLines: ["Ready to enter", "the Esporta", "ecosystem?"],
-  primaryCta: { label: "Get Esporta", href: "/download" },
+  primaryCta: { label: "Get Esporta", href: site.googlePlayUrl },
   secondaryCta: { label: "Explore features", href: "/features" },
 } as const;
+import { site } from "@/content/site";

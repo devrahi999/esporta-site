@@ -1,91 +1,46 @@
-import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
-import { Reveal } from "@/components/animations/Reveal";
 import { Container } from "@/components/ui/Container";
-import { PhoneFrame, Screenshot } from "@/components/ui/PhoneFrame";
+import { FeatureIllustration } from "@/components/visuals/FeatureIllustration";
 import type { Feature } from "@/content/features";
+import { site } from "@/content/site";
 
-type FeatureShowcaseProps = {
-  features: Feature[];
-  ctaLabel?: string;
-  ctaHref?: string;
-};
-
-/**
- * Premium alternating TEXT ⇄ VISUAL feature blocks (PRD §18), each backed by
- * a real Esporta app screenshot. Reused by the homepage and the /features page.
- */
-export function FeatureShowcase({
-  features,
-  ctaLabel = "Get Esporta",
-  ctaHref = "/download",
-}: FeatureShowcaseProps) {
+export function FeatureShowcase({ features }: { features: Feature[] }) {
   return (
-    <div className="flex flex-col gap-20 lg:gap-28">
-      {features.map((feature) => (
-        <article key={feature.id} id={feature.id} className="scroll-mt-24">
-          <Container>
-            <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-              {/* Text */}
-              <Reveal
-                className={`${
-                  feature.visualFirst ? "order-2 lg:order-1" : "order-1"
-                }`}
-              >
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent">
-                    {feature.index} — {feature.title}
-                  </p>
-                  <h3 className="mt-4 max-w-lg text-balance text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">
-                    {feature.headline}
-                  </h3>
-                  <p className="mt-4 max-w-xl text-pretty text-base leading-relaxed text-ink-muted">
-                    {feature.body}
-                  </p>
-                  <ul className="mt-6 space-y-3">
-                    {feature.bullets.map((bullet) => (
-                      <li
-                        key={bullet}
-                        className="flex items-start gap-3 text-sm text-ink sm:text-[15px]"
-                      >
-                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent">
-                          <Check className="h-3 w-3" aria-hidden />
-                        </span>
-                        {bullet}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    href={ctaHref}
-                    className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-accent transition-opacity hover:opacity-85"
-                  >
-                    {ctaLabel}
-                    <ArrowRight
-                      className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                      aria-hidden
-                    />
-                  </Link>
-                </div>
-              </Reveal>
-
-              {/* Visual — real app screenshot */}
-              <Reveal
-                className={`relative ${
-                  feature.visualFirst ? "order-1 lg:order-2" : "order-2"
-                }`}
-              >
-                <div
-                  aria-hidden
-                  className="glow-accent-soft absolute left-1/2 top-1/2 -z-10 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full"
-                />
-                <PhoneFrame caption={`Esporta — ${feature.title}`}>
-                  <Screenshot name={feature.screenshot} />
-                </PhoneFrame>
-              </Reveal>
+    <Container>
+      <nav aria-label="Feature sections" className="mb-16 flex flex-wrap gap-x-7 gap-y-2 border-y border-line py-4">
+        {features.map((feature) => (
+          <a key={feature.id} href={`#${feature.id}`} className="text-link">{feature.title}</a>
+        ))}
+      </nav>
+      <div className="space-y-16 lg:space-y-24">
+        {features.map((feature) => (
+          <article key={feature.id} id={feature.id} className="scroll-mt-24 border-t border-line pt-8 lg:pt-12">
+            <div className={`grid grid-cols-1 gap-10 lg:gap-20 ${feature.visual ? "lg:grid-cols-2" : "lg:grid-cols-[1.6fr_1fr]"}`}>
+              <div>
+                <p className="eyebrow">{feature.index} / {feature.title}</p>
+                <h2 className="mt-5 max-w-xl font-display text-2xl font-medium leading-snug tracking-tight sm:text-3xl">
+                  {feature.headline}
+                </h2>
+                <p className="mt-5 max-w-xl text-base leading-7 text-ink-muted">{feature.body}</p>
+                {feature.visual && <ul className="mt-6 space-y-3">
+                  {feature.bullets.map((bullet) => (
+                    <li key={bullet} className="flex items-start gap-3 text-sm leading-7">
+                      <span aria-hidden className="mt-3 h-px w-3 shrink-0 bg-ink-muted" />{bullet}
+                    </li>
+                  ))}
+                </ul>}
+                <a href={site.googlePlayUrl} target="_blank" rel="noopener noreferrer" className="text-link mt-5">Get Esporta</a>
+              </div>
+              {feature.visual ? <div className="product-card self-center p-5 sm:p-7"><FeatureIllustration kind={feature.visual} /></div> : (
+                <ul className="space-y-4 lg:pt-9">
+                  {feature.bullets.map((bullet) => (
+                    <li key={bullet} className="border-t border-line pt-4 text-sm leading-7 text-ink-muted">{bullet}</li>
+                  ))}
+                </ul>
+              )}
             </div>
-          </Container>
-        </article>
-      ))}
-    </div>
+          </article>
+        ))}
+      </div>
+    </Container>
   );
 }

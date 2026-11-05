@@ -21,13 +21,9 @@ export function SectionHeading({
   return (
     <div className={`flex flex-col gap-4 ${alignClasses} ${className}`}>
       {eyebrow && (
-        <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.28em] text-accent">
-          <span aria-hidden className="h-px w-6 bg-accent/60" />
-          {eyebrow}
-          {align === "center" && <span aria-hidden className="h-px w-6 bg-accent/60" />}
-        </p>
+        <p className="eyebrow">{eyebrow}</p>
       )}
-      <h2 className="max-w-3xl text-balance text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl">
+      <h2 className="heading-section max-w-3xl text-balance">
         {title}
       </h2>
       {description && (

@@ -9,7 +9,7 @@ type ContainerProps = {
 /** Central page-width container with responsive gutters (supports 320px+). */
 export function Container({ children, className = "", as: Tag = "div" }: ContainerProps) {
   return (
-    <Tag className={`mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10 ${className}`}>
+    <Tag className={`mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-14 ${className}`}>
       {children}
     </Tag>
   );

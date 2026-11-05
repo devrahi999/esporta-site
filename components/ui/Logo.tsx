@@ -28,7 +28,8 @@ export function Logo({ href = "/", className = "", markOnly = false }: LogoProps
           width={3264}
           height={3264}
           className="h-8 w-auto"
-          priority
+          sizes="32px"
+          loading="eager"
         />
       ) : (
         <Image
@@ -37,7 +38,8 @@ export function Logo({ href = "/", className = "", markOnly = false }: LogoProps
           width={3264}
           height={790}
           className="h-7 w-auto sm:h-8"
-          priority
+          sizes="(max-width: 640px) 116px, 132px"
+          loading="eager"
         />
       )}
     </Link>

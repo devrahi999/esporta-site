@@ -5,12 +5,12 @@ type Variant = "primary" | "secondary";
 type Size = "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-wide transition-all duration-200 active:scale-[0.98]";
+  "inline-flex min-h-11 items-center justify-center rounded-full font-medium transition-colors duration-200";
 
 const variantClasses: Record<Variant, string> = {
-  primary: "bg-accent text-black hover:bg-accent/85",
+  primary: "bg-accent text-canvas hover:bg-[#4de345]",
   secondary:
-    "border border-white/15 bg-white/[0.02] text-white hover:border-white/30 hover:bg-white/[0.06]",
+    "border border-line text-ink hover:border-ink-muted hover:bg-surface",
 };
 
 const sizeClasses: Record<Size, string> = {

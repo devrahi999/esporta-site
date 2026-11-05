@@ -1,9 +1,6 @@
 /**
  * Global site constants.
- * `googlePlayUrl` points at the official
- * Play Store listing (package `com.esports.esporta`); `appStoreUrl` stays
- * empty until the iOS listing is live — the UI renders an honest
- * "coming soon" state instead of a dead link.
+ * Official store URLs are centralized here so every download CTA stays aligned.
  */
 export const site = {
   name: "Esporta",
@@ -14,7 +11,7 @@ export const site = {
   contactEmail: "info@esporta.site",
   /* Typed as string so availability checks (`!== ""`) stay valid. */
   googlePlayUrl:
-    "https://play.google.com/store/apps/details?id=com.esports.esporta" as string,
+    "https://play.google.com/store/apps/details?id=com.esporta.esporta" as string,
   appStoreUrl: "" as string,
   copyright: "© 2026 Esporta. All rights reserved.",
 } as const;

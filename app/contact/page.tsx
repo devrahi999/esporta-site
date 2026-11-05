@@ -1,68 +1,57 @@
-import type { Metadata } from "next";
-import { Mail, MapPin, Timer } from "lucide-react";
-import { ContactForm } from "@/components/contact/ContactForm";
-import { Reveal } from "@/components/animations/Reveal";
+import { Mail } from "lucide-react";
+import Link from "next/link";
+import { pageMetadata } from "@/content/metadata";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Container } from "@/components/ui/Container";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Get in touch with the Esporta team — general questions, partnerships, press and support.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata = pageMetadata("Contact & Support", "Contact Esporta for account, profile, team, community, technical, and general support at info@esporta.site.", "/contact");
 
-const details = [
-  { icon: Mail, label: "Email", value: site.contactEmail },
-  { icon: MapPin, label: "Where we are", value: "Esports-first, everywhere." },
-  { icon: Timer, label: "Response time", value: "We read everything. We reply when it matters." },
-] as const;
+const supportTopics = [
+  { title: "Account & Profile Support", copy: "Get help with account access, profile setup, and identity-related questions." },
+  { title: "Teams & Communities", copy: "Need assistance with team profiles, community ownership, or connections? Contact our support team." },
+  { title: "Technical Assistance", copy: "Experiencing an issue while using Esporta? Send us an email with a description of the problem." },
+  { title: "Feedback & Suggestions", copy: "Have an idea that could make Esporta better? We’d love to hear from you." },
+];
 
 export default function ContactPage() {
   return (
     <main>
-      <PageHeader
-        eyebrow="Contact"
-        title="Talk to Esporta."
-        description="Partnerships, press, feedback or a question about the app — this reaches the team directly."
-      />
-
-      <section className="pb-28 lg:pb-36">
+      <PageHeader eyebrow="Contact & support" title="Here to help. Let’s connect." description="Have a question, need assistance, or want to connect with the Esporta team? We’re here to help." />
+      <section className="pb-24 lg:pb-32">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
-            <Reveal>
-              <div className="rounded-3xl bg-surface p-7 shadow-card sm:p-10">
-                <ContactForm />
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
+            <section aria-labelledby="email-support-heading" className="product-card visual-surface flex flex-col justify-between p-6 sm:p-10 lg:min-h-[32rem]">
+              <div>
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent text-canvas"><Mail size={22} aria-hidden /></span>
+                <p className="eyebrow mt-8">Direct support</p>
+                <h2 id="email-support-heading" className="mt-4 font-display text-2xl font-medium tracking-tight sm:text-3xl">Email Support</h2>
+                <p className="mt-5 max-w-lg text-base leading-8 text-ink-muted">Need help with your account, profile, teams, communities, or anything related to Esporta? Email us with the details.</p>
               </div>
-            </Reveal>
+              <address className="mt-10 not-italic">
+                <a href={`mailto:${site.contactEmail}`} className="inline-flex min-h-12 max-w-full items-center rounded-full bg-accent px-6 py-3 font-medium text-canvas transition-colors hover:bg-brand-dim">
+                  <span className="truncate">{site.contactEmail}</span>
+                </a>
+                <p className="mt-4 text-xs leading-6 text-ink-muted">Opens your email application. No message is sent through this website.</p>
+              </address>
+            </section>
 
-            <Reveal delay={0.1}>
-              <ul className="flex flex-col gap-4">
-                {details.map((detail) => (
-                  <li
-                    key={detail.label}
-                    className="flex items-start gap-4 rounded-3xl bg-surface p-6 shadow-card"
-                  >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-accent/15 text-accent">
-                      <detail.icon className="h-4.5 w-4.5" aria-hidden />
-                    </span>
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/50">
-                        {detail.label}
-                      </p>
-                      <p className="mt-1.5 text-[15px] font-medium text-white">
-                        {detail.value}
-                      </p>
-                    </div>
-                  </li>
+            <section aria-labelledby="support-topics-heading">
+              <p className="eyebrow">How we can help</p>
+              <h2 id="support-topics-heading" className="mt-4 font-display text-2xl font-medium tracking-tight">Support topics</h2>
+              <div className="mt-7 border-t border-line">
+                {supportTopics.map((topic, index) => (
+                  <article key={topic.title} className="grid grid-cols-[2rem_1fr] gap-3 border-b border-line py-6">
+                    <span className="pt-1 text-xs text-lime">0{index + 1}</span>
+                    <div><h3 className="text-sm font-medium sm:text-base">{topic.title}</h3><p className="mt-2 text-sm leading-7 text-ink-muted">{topic.copy}</p></div>
+                  </article>
                 ))}
-              </ul>
-              <p className="mt-6 px-2 text-xs leading-relaxed text-ink-faint">
-                {site.contactEmail} is our official inbox. We will never ask for
-                your account credentials over email.
-              </p>
-            </Reveal>
+              </div>
+              <div className="mt-8 flex flex-wrap gap-x-7 gap-y-2">
+                <Link href="/account-deletion" className="text-link">Account deletion</Link>
+                <Link href="/safety-standards" className="text-link">Child Safety Standards</Link>
+              </div>
+            </section>
           </div>
         </Container>
       </section>

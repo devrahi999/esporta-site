@@ -52,7 +52,7 @@ export function StoreBadge({ store, className = "" }: StoreBadgeProps) {
           />
         </span>
         <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-ink-faint">
-          Coming soon
+          {store === "appStore" ? "iOS" : "Android"} coming soon
         </span>
       </span>
     );
@@ -64,7 +64,7 @@ export function StoreBadge({ store, className = "" }: StoreBadgeProps) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={badge.label}
-      className={`inline-flex transition-opacity hover:opacity-85 ${className}`}
+       className={`inline-flex min-h-11 items-center transition-opacity hover:opacity-85 ${className}`}
     >
       <Image
         src={badge.src}
@@ -72,6 +72,7 @@ export function StoreBadge({ store, className = "" }: StoreBadgeProps) {
         width={badge.width}
         height={badge.height}
         unoptimized={unoptimized}
+        sizes="140px"
         className="h-10 w-auto"
       />
     </a>

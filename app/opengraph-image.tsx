@@ -22,30 +22,28 @@ export default function OpengraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          alignItems: "center",
+           alignItems: "flex-start",
           justifyContent: "center",
-          backgroundColor: "#000000",
-          backgroundImage:
-            "linear-gradient(rgba(37,223,1,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(37,223,1,0.07) 1px, transparent 1px)",
-          backgroundSize: "56px 56px",
+           backgroundColor: "#080A08",
+           padding: 80,
         }}
       >
         <img
           src={`data:image/png;base64,${wordmark}`}
-          width={560}
-          height={136}
+          width={300}
+          height={73}
           alt="Esporta"
         />
 
         <div
           style={{
             display: "flex",
-            fontSize: 36,
-            color: "rgba(255,255,255,0.65)",
-            marginTop: 36,
+            fontSize: 52,
+            color: "#F5F5F5",
+            marginTop: 56,
           }}
         >
-          {site.tagline}
+          Your esports world. Connected.
         </div>
 
         <div
@@ -53,14 +51,11 @@ export default function OpengraphImage() {
             display: "flex",
             fontSize: 26,
             fontWeight: 600,
-            color: "#25df01",
+            color: "#24d51a",
             marginTop: 44,
-            padding: "12px 34px",
-            borderRadius: 999,
-            border: "1.5px solid rgba(37,223,1,0.4)",
           }}
         >
-          esporta.site
+          {new URL(site.domain).hostname}
         </div>
       </div>
     ),

@@ -1,4 +1,4 @@
-import type { ScreenshotName } from "@/content/screenshots";
+import type { IllustrationKind } from "@/components/visuals/FeatureIllustration";
 
 export type Feature = {
   /** Anchor id — also used on the /features page. */
@@ -9,10 +9,7 @@ export type Feature = {
   headline: string;
   body: string;
   bullets: string[];
-  /** Real Esporta app screenshot shown with this feature. */
-  screenshot: ScreenshotName;
-  /** Alternating editorial rhythm: text first or visual first. */
-  visualFirst: boolean;
+  visual?: IllustrationKind;
 };
 
 /** Core feature set in PRD order (§17). */
@@ -28,8 +25,7 @@ export const features: Feature[] = [
       "Show your experience and achievements",
       "Establish your presence in the community",
     ],
-    screenshot: "personal_profile",
-    visualFirst: false,
+    visual: "identity",
   },
   {
     id: "feed",
@@ -42,8 +38,7 @@ export const features: Feature[] = [
       "Follow players, teams and creators",
       "Reactions and community engagement",
     ],
-    screenshot: "post",
-    visualFirst: true,
+    visual: "feed",
   },
   {
     id: "shorts",
@@ -54,10 +49,8 @@ export const features: Feature[] = [
     bullets: [
       "Vertical, short-form esports video",
       "Discover clips across the community",
-      "Create and publish in seconds",
+      "Share your own esports moments",
     ],
-    screenshot: "post_type",
-    visualFirst: false,
   },
   {
     id: "teams",
@@ -71,35 +64,39 @@ export const features: Feature[] = [
       "Team content and achievements",
       "Management access for team staff",
     ],
-    screenshot: "team_profile",
-    visualFirst: true,
+    visual: "teams",
   },
   {
     id: "recruitment",
     index: "05",
     title: "Recruitment",
     headline: "Where opportunity becomes visible.",
-    body: "Teams can state exactly who they are looking for. Players, coaches and staff can discover relevant roles and apply directly. No noise — just the right people meeting the right teams.",
+    body: "Teams can share who they are looking for. Players, coaches, and staff can discover recruitment posts and explore their next opportunity in esports.",
     bullets: [
       "Teams publish what they are looking for",
       "Discover roles relevant to you",
       "Apply and manage opportunities in one place",
     ],
-    screenshot: "applications",
-    visualFirst: false,
   },
   {
     id: "discovery",
     index: "06",
     title: "Discovery",
     headline: "Find the people and content relevant to you.",
-    body: "Discovery connects your esports journey with the ecosystem around it — surfacing relevant people, content and opportunities based on your game, your role and what you care about.",
+    body: "There is a wider esports scene beyond the people you already know. Explore players, teams, creators, and their content to find new connections around the games you care about.",
     bullets: [
-      "Relevant people, not random accounts",
-      "Content matched to your interests",
-      "Opportunities aligned with your journey",
+      "Explore esports profiles",
+      "Discover content from the community",
+      "Find teams and recruitment posts",
     ],
-    screenshot: "home",
-    visualFirst: true,
+  },
+  {
+    id: "communities",
+    index: "07",
+    title: "Communities",
+    headline: "A place to belong in esports.",
+    body: "Connect through communities around shared esports interests. Share posts, join conversations, and get to know the people who make your scene what it is.",
+    bullets: ["Connect around shared esports interests", "Take part in community conversations", "Discover players, teams, and creators"],
+    visual: "community",
   },
 ];

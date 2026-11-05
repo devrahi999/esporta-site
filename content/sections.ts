@@ -1,4 +1,5 @@
 import type { ScreenshotName } from "@/content/screenshots";
+import { site } from "@/content/site";
 
 /* ---------- Hero (PRD §11–14) ---------- */
 
@@ -8,7 +9,7 @@ export const hero = {
   support: "The social ecosystem built for esports.",
   paragraph:
     "Connect with players, discover talent, build teams, showcase your journey and grow your esports identity.",
-  primaryCta: { label: "Get Esporta", href: "/download" },
+  primaryCta: { label: "Get Esporta", href: site.googlePlayUrl },
   secondaryCta: { label: "Explore the ecosystem", href: "#ecosystem" },
 } as const;
 
