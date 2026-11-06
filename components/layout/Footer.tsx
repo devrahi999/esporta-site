@@ -1,10 +1,15 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
 import { footerNav } from "@/content/navigation";
 import { site } from "@/content/site";
 
 export function Footer() {
+  const pathname = usePathname();
+  if (pathname === "/socials") return null;
   return (
     <footer className="border-t border-line bg-canvas">
       <Container className="pb-8 pt-16 lg:pt-20">

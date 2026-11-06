@@ -108,6 +108,109 @@ body {
   animation: ring-enter 1.2s ease-out both;
 }
 
+/* Dedicated socials hub: standalone centered layout. */
+@layer components {
+  .socials-surface {
+    position: relative;
+    isolation: isolate;
+    min-height: 100dvh;
+    overflow: clip;
+    background:
+      radial-gradient(52rem 32rem at 50% -6rem, rgb(36 213 26 / 0.17), transparent 62%),
+      radial-gradient(46rem 30rem at 8% 112%, rgb(36 213 26 / 0.08), transparent 60%),
+      radial-gradient(48rem 32rem at 96% 88%, rgb(165 244 90 / 0.05), transparent 62%),
+      linear-gradient(180deg, #0a0e0a, #080a08 52%, #070907);
+  }
+  /* Tactical grid texture, fading away from the hero glow. */
+  .socials-surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(rgb(244 246 243 / 0.045) 1px, transparent 1px) 0 0 / 2.75rem 2.75rem,
+      linear-gradient(90deg, rgb(244 246 243 / 0.045) 1px, transparent 1px) 0 0 / 2.75rem 2.75rem;
+    -webkit-mask-image: radial-gradient(70rem 34rem at 50% 2rem, rgb(0 0 0 / 0.9), transparent 72%);
+    mask-image: radial-gradient(70rem 34rem at 50% 2rem, rgb(0 0 0 / 0.9), transparent 72%);
+  }
+  /* Fine grain so gradients never band. */
+  .socials-surface::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+    background-size: 10rem 10rem;
+  }
+  /* Thin neon accent along the top edge. */
+  .socials-hairline {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(38rem, 86vw);
+    height: 1px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, rgb(36 213 26 / 0.65), transparent);
+    filter: drop-shadow(0 0 6px rgb(36 213 26 / 0.5));
+  }
+  .socials-logo-glow {
+    filter: drop-shadow(0 0 1.6rem rgb(36 213 26 / 0.35)) drop-shadow(0 0 0.4rem rgb(36 213 26 / 0.25));
+  }
+  .social-icon-link {
+    display: inline-flex;
+    height: 2.75rem;
+    width: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.9rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-ink-muted);
+    transition: color 200ms ease, border-color 200ms ease, transform 200ms ease;
+  }
+  .social-link-card {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.9rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.1rem;
+    background: var(--color-surface);
+    padding: 1rem 1.05rem;
+    min-height: 4.35rem;
+    transition: border-color 200ms ease, background 200ms ease, transform 200ms ease;
+  }
+  .social-link-card__icon {
+    display: inline-flex;
+    height: 2.75rem;
+    width: 2.75rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.85rem;
+    background: var(--color-surface-2);
+    color: var(--color-ink);
+  }
+  .social-link-card--primary {
+    border-color: rgb(36 213 26 / 0.45);
+    background: linear-gradient(135deg, rgb(36 213 26 / 0.16), var(--color-surface) 60%);
+  }
+  .social-link-card--primary .social-link-card__icon {
+    background: var(--color-accent);
+    color: #061703;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .social-icon-link:hover { color: var(--color-accent); border-color: rgb(36 213 26 / 0.45); transform: translateY(-2px); }
+  .social-link-card:hover { border-color: rgb(36 213 26 / 0.35); transform: translateY(-2px); }
+  .social-link-card--primary:hover { border-color: rgb(36 213 26 / 0.6); }
+}
+
 /* Three-device showcase. All four screens stay mounted and animate between roles. */
 @layer components {
   .showcase-stage {

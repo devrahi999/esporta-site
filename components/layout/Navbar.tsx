@@ -31,6 +31,8 @@ export function Navbar() {
     };
   }, []);
 
+  if (pathname === "/socials") return null;
+
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-canvas">
       <Container>
